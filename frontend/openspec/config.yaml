@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  Development boundaries:
+  - Spec-driven development applies exclusively to the frontend. Never modify backend files.
+  - Inspect the backend in read-only mode to understand existing API contracts. Report any required backend changes to the developer.
+
+  Development principles:
+  - Keep code simple, readable and maintainable.
+  - Follow a feature-based folder structure.
+  - Reuse configured technologies and avoid unnecessary abstractions and dependencies.
+  - Use the configured Axios instance and native React forms.
+  - Use basic Bootstrap styling. Postpone custom CSS until final polish.
+  - Authentication and deployment are out of scope for version 1.

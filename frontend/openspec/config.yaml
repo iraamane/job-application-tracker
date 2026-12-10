@@ -12,3 +12,4 @@ context: |
   - Use the configured Axios instance and native React forms.
   - Use basic Bootstrap styling. Postpone custom CSS until final polish.
   - Authentication and deployment are out of scope for version 1.
+  - Version 1 is a single-user application.

@@ -21,7 +21,7 @@ function ApplicationTable() {
   return (
     <>
       {error && <p role="alert">{error}</p>}
-      <table>
+      <table className="table table-striped">
         <thead>
           <tr>
             <th>Company</th>

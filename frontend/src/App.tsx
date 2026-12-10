@@ -1,11 +1,19 @@
 import ApplicationTable from './application/ApplicationTable'
+import { Route, Routes } from 'react-router'
 
 function App() {
   return (
-    <main>
-      <h1>Job Application Tracker</h1>
-      <ApplicationTable />
-    </main>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <main>
+            <h1>Job Application Tracker</h1>
+            <ApplicationTable />
+          </main>
+        }
+      />
+    </Routes>
   )
 }
 

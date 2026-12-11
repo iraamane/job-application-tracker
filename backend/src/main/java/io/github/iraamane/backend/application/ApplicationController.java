@@ -33,4 +33,17 @@ public class ApplicationController {
 
         return applicationService.getAllApplications(sortBy);
     }
+
+    @GetMapping("/{id}")
+    public ApplicationDto getApplicationById(@PathVariable Long id) {
+        return applicationService.getApplicationById(id);
+    }
+
+    @PutMapping("/{id}")
+    public ApplicationDto updateApplication(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateApplicationRequest request
+    ) {
+        return applicationService.updateApplication(id, request);
+    }
 }

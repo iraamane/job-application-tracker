@@ -32,4 +32,23 @@ public class ApplicationService {
                 .toList();
     }
 
+    public ApplicationDto getApplicationById(Long id) {
+        var application = applicationRepository.findById(id)
+                .orElseThrow(ApplicationNotFoundException::new);
+
+        return applicationMapper.toDto(application);
+    }
+
+    public ApplicationDto updateApplication(Long id, UpdateApplicationRequest request) {
+
+        var application = applicationRepository.findById(id)
+                .orElseThrow(ApplicationNotFoundException::new);
+
+        applicationMapper.updateEntity(request, application);
+
+        applicationRepository.save(application);
+
+        return applicationMapper.toDto(application);
+    }
+
 }

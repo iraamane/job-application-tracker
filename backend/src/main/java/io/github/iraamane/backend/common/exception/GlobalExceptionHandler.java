@@ -1,6 +1,8 @@
 package io.github.iraamane.backend.common.exception;
 
 import io.github.iraamane.backend.application.ApplicationNotFoundException;
+import io.github.iraamane.backend.document.DocumentNotFoundException;
+import io.github.iraamane.backend.document.InvalidDocumentException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -38,5 +40,17 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
                 new ErrorDto("Application not found")
         );
+    }
+
+    @ExceptionHandler(DocumentNotFoundException.class)
+    public ResponseEntity<ErrorDto> handleDocumentNotFound() {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorDto("Document not found"));
+    }
+
+    @ExceptionHandler(InvalidDocumentException.class)
+    public ResponseEntity<ErrorDto> handleInvalidDocument() {
+        return ResponseEntity.badRequest()
+                .body(new ErrorDto("Invalid document"));
     }
 }

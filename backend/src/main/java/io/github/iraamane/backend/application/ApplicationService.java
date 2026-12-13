@@ -51,4 +51,12 @@ public class ApplicationService {
         return applicationMapper.toDto(application);
     }
 
+    public void deleteApplication(Long id) {
+
+        var application = applicationRepository.findById(id)
+                .orElseThrow(ApplicationNotFoundException::new);
+
+        applicationRepository.delete(application);
+    }
+
 }

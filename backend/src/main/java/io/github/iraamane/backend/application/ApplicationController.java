@@ -46,4 +46,12 @@ public class ApplicationController {
     ) {
         return applicationService.updateApplication(id, request);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteApplication(@PathVariable Long id) {
+
+        applicationService.deleteApplication(id);
+
+        return ResponseEntity.noContent().build();
+    }
 }
